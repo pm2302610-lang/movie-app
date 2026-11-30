@@ -34,17 +34,6 @@ button.addEventListener("click", () => {
 });
 
 
-searchBox.addEventListener("input", () => {
-  const text = searchBox.value.toLowerCase();
-
-  const matches = movies.filter(movie =>
-    movie.title.toLowerCase().includes(text)
-  );
-
-  const titles = matches.map(movie => movie.title);
-  renderMovies(titles);
-});
-
 function renderMovies(items) {
   list.innerHTML = "";
 
@@ -62,3 +51,34 @@ function renderMovies(items) {
   })
 
 }
+
+searchBox.addEventListener("input", async () => {
+  const text = searchBox.value;
+
+  if (text === "") {
+    list.innerHTML = "";
+    return;
+  }
+
+  renderMovies(["Loading..."]);
+
+  try {
+    const response = await fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(text)}`);
+
+    if (!response.ok) {
+      throw new Error("Request failed");
+    }
+
+    const data = await response.json();
+
+    if (text !== searchBox.value) return;
+
+    const names = data.map(item => item.show.name);
+    renderMovies(names);
+  } catch (error) {
+    if (text !== searchBox.value) return;
+
+    console.log(error);
+    renderMovies(["Something went wrong. Please try again."]);
+  }
+});
