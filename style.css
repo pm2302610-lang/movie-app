@@ -59,3 +59,15 @@ li {
   margin-bottom: 8px;
   border-radius: 8px;
 }
+
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+img {
+  width: 70px;
+  border-radius: 6px;
+}

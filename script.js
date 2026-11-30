@@ -38,18 +38,28 @@ function renderMovies(items) {
   list.innerHTML = "";
 
   if (items.length === 0) {
-    const li = document.createElement("li")
-    li.textContent = "no movie found"
-    list.appendChild(li)
-    return
+    const li = document.createElement("li");
+    li.textContent = "No movie found";
+    list.appendChild(li);
+    return;
   }
 
-  items.forEach(title => {
+  items.forEach(item => {
     const li = document.createElement("li");
-    li.textContent = title
-    list.appendChild(li)
-  })
 
+    if (item.image) {
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.alt = item.name;
+      li.appendChild(img);
+    }
+
+    const title = document.createElement("span");
+    title.textContent = item.name || item;
+    li.appendChild(title);
+
+    list.appendChild(li);
+  });
 }
 
 searchBox.addEventListener("input", async () => {
@@ -72,9 +82,11 @@ searchBox.addEventListener("input", async () => {
     const data = await response.json();
 
     if (text !== searchBox.value) return;
-
-    const names = data.map(item => item.show.name);
-    renderMovies(names);
+    const shows = data.map(item => ({
+      name: item.show.name,
+      image: item.show.image?.medium
+    }));
+    renderMovies(shows);
   } catch (error) {
     if (text !== searchBox.value) return;
 
