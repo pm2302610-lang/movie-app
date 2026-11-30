@@ -35,7 +35,7 @@ button.addEventListener("click", () => {
 const searchBox = document.querySelector("#search");
 
 searchBox.addEventListener("input", () => {
-  const text = searchBox.value.toLowerCase();
+  const text = searchBox.value = "" .toLowerCase();
 
   const matches = movies.filter(movie =>
     movie.title.toLowerCase().includes(text)
