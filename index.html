@@ -3,16 +3,25 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Movie App</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <h1>Top Movies</h1>
-  <button id="show-btn">Show Movies</button>
-  <input id="search" type="text" placeholder="Search movies">
-  <ul id="movie-list"></ul>
-  <button id="clear-btn">clear</button>
+  <main class="container">
+    <h1>Movie Search</h1>
+
+    <input id="search" type="text" placeholder="Search shows">
+
+    <div class="buttons">
+      <button id="show-btn">Show Top Movies</button>
+      <button id="clear-btn">Clear</button>
+    </div>
+
+    <ul id="movie-list"></ul>
+
+  </main>
 
   <script src="script.js"></script>
 </body>
